@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Aventura Interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: portafolio académico de cierre, claro y ordenado, con el tono alegre del proyecto infantil.
+   IDEA: una carpeta de proyecto con pestañas de colores, como las canecas del juego.
+   PICTURE: el prototipo funcionando dentro de la página, y el Burndown real dibujado.
+   COLOUR and TYPE: cielo claro, verde hoja como dominante, azul y amarillo de las canecas; Fredoka títulos, Nunito texto.
+   LAYOUT: barra de navegación fija con 5 secciones; bandas a todo el ancho; todo apila en móvil. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f9ff,#0c1724);--ink:light-dark(#10243a,#eaf2ff);--mute:light-dark(#46607a,#a9bdd3);--card:light-dark(#ffffff,#142438);--line:light-dark(#cfe1f2,#284561);--leaf:light-dark(#1f7a3d,#5cc977);--blue:light-dark(#1f5fc4,#7fb0ff);--yellow:#f2b705;--red:light-dark(#c8371f,#ff8a70);--band:light-dark(#e3f2e6,#11261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,iframe:focus-visible,summary:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.note{font-size:14px;color:var(--mute)}
+.todo{display:inline-block;background:light-dark(#fff4cc,#3a2f00);color:light-dark(#5c4300,#ffe58a);border:2px dashed #d9a400;border-radius:10px;padding:2px 10px;font-weight:700;font-size:14px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--band)}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a href="#portada" style="position:absolute;left:-999px" onfocus="this.style.left='12px'" onblur="this.style.left='-999px'">Saltar al contenido</a>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--leaf);color:#fff}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px)}
+nav b{font-family:Fredoka,sans-serif;font-size:18px;margin-right:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:999px;white-space:nowrap;flex:none}
+nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
+</style>
+<nav aria-label="Secciones del portafolio"><div class="wrap"><b>Aventura Interactiva</b><a href="#portada">Portada</a><a href="#prototipo">Prototipo</a><a href="#sintesis">Síntesis</a><a href="#pitch">Pitch</a><a href="#evidencias">Evidencias</a></div></nav>
+
+<main>
+<!-- ===== PORTADA ===== -->
+<style>
+#portada{background:linear-gradient(180deg,light-dark(#dff0ff,#10233a),var(--bg))}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,56px);color:var(--leaf)}
+.lead{font-size:19px;max-width:56ch}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.team div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.team small{display:block;color:var(--mute);font-weight:700}
+.meta{margin-top:16px;font-size:15px;color:var(--mute)}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="portada" aria-labelledby="t-portada"><div class="wrap hero">
+  <div>
+    <p style="margin:0 0 8px;font-weight:800;color:var(--blue)">Fase 5 · Presentación y evaluación del proyecto final</p>
+    <h1 id="t-portada">Aventura Interactiva para la Educación Ambiental</h1>
+    <p class="lead">Aplicación web gamificada para estudiantes, especialmente niños en edad escolar, que enseña a separar correctamente los residuos mediante un juego. Este portafolio reúne el prototipo, la síntesis evaluativa, el pitch y las evidencias del proceso Scrum de las Fases 2 a 5.</p>
+    <div class="team">
+      <div>María Camila Pulido Herrera<small>Scrum Master</small></div>
+      <div>Andrés Rocha Galeano<small>Developer</small></div>
+    </div>
+    <p class="meta">Gestión del Desarrollo Multimedia (213045) · Grupo 213045_2 · Tutor: Sergio Villegas · ECBTI – UNAD · 2026<br>Durante la Fase 5, el integrante Germán Andrés González (Product Owner en las Fases 2 a 4) salió del grupo.</p>
+  </div>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Ilustración de la mascota Hojita junto a las canecas de papel, plástico y orgánicos">
+    <ellipse cx="200" cy="282" rx="190" ry="18" fill="#4caf50" opacity=".85"/>
+    <g fill="#1f5fc4"><rect x="14" y="160" width="92" height="12" rx="6"/><path d="M20 174h80l-7 104H27z"/></g>
+    <g fill="#f2b705"><rect x="292" y="160" width="92" height="12" rx="6"/><path d="M298 174h80l-7 104H305z"/></g>
+    <g transform="translate(130 50)"><path d="M70 6C28 38 12 86 24 128c10 36 38 52 46 52s36-16 46-52C128 86 112 38 70 6z" fill="#5cc35f"/><path d="M70 28v140" stroke="#2f7d35" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="94" r="8" fill="#fff"/><circle cx="86" cy="94" r="8" fill="#fff"/><circle cx="56" cy="96" r="4" fill="#10243a"/><circle cx="88" cy="96" r="4" fill="#10243a"/><path d="M56 118q14 12 28 0" stroke="#10243a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 178v14M84 178v14" stroke="#2f7d35" stroke-width="8" stroke-linecap="round"/></g>
+  </svg>
+</div></section>
+
+<!-- ===== PROTOTIPO ===== -->
+<style>
+.frame{border:4px solid var(--leaf);border-radius:22px;overflow:hidden;background:#e6f4ff;height:min(720px,80vh)}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font:600 17px Fredoka,sans-serif;border-radius:14px;padding:12px 20px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--band);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+</style>
+<section class="band" id="prototipo" aria-labelledby="t-proto" style="background:var(--band)"><div class="wrap">
+  <h2 id="t-proto">Prototipo multimedia funcional</h2>
+  <p class="lead">Pruébalo aquí mismo: pantalla de inicio, menú de navegación y el juego “Clasifica los residuos”. Funciona con mouse, con el dedo (arrastrar o tocar para elegir) y con teclado.</p>
+  <div class="frame"><iframe src="prototipo.html" title="Prototipo Aventura Interactiva"></iframe></div>
+  <div class="row"><a class="btn" href="prototipo.html" target="_blank" rel="noopener">Abrir el prototipo en pantalla completa</a></div>
+  <ul class="chips" aria-label="Historias de usuario incluidas"><li>GDM-4 Inicio</li><li>GDM-5 Mascota</li><li>GDM-6 Menú</li><li>GDM-7 Texto de reciclaje</li><li>GDM-8 Íconos</li><li>GDM-9 Sobre el proyecto</li><li>GDM-10 Responsive</li><li>GDM-11 Próximamente</li><li>GDM-12 Textos legibles</li><li>GDM-17 Juego</li></ul>
+  <div class="card" style="margin-top:16px"><h3>Declaración de ajustes</h3><p style="margin:0">Durante el sprint de la Fase 3 (12 al 25 de octubre de 2026) no se alcanzó a construir un producto funcional. En la Fase 5, como primer paso de la acción de mejora “Construir y probar el producto”, el equipo desarrolló este prototipo a partir de las historias de usuario, los criterios de aceptación y el diseño definidos en las fases anteriores, y se apoyó en herramientas de inteligencia artificial para agilizar su construcción y cumplir con los tiempos de entrega. El prototipo incorpora la mejora de UX/UI planteada en la Fase 4: residuos de más de 48 × 48 px y la opción de tocar para elegir en lugar de arrastrar.</p></div>
+</div></section>
+
+<!-- ===== SÍNTESIS ===== -->
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpis div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.kpis b{display:block;font:700 clamp(26px,3.6vw,36px) Fredoka,sans-serif;color:var(--leaf)}
+.kpis span{font-size:14px;color:var(--mute);font-weight:700}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="sintesis" aria-labelledby="t-sint"><div class="wrap">
+  <h2 id="t-sint">Síntesis evaluativa</h2>
+  <p class="lead">El sprint terminó con 7 de 26 Story Points en Hecho: el Burndown real se quedó plano durante 8 días hábiles porque las historias se cerraban tarde y las revisiones se acumularon al final.</p>
+  <div class="row"><span class="todo">Pendiente: enlace al PDF de la síntesis (5–6 páginas, APA)</span></div>
+  <div class="kpis">
+    <div><b>7 / 26</b><span>Story Points en Hecho (26,9 %)</span></div>
+    <div><b>0,7</b><span>SP por día hábil (ideal 2,6)</span></div>
+    <div><b>3 / 10</b><span>historias en Hecho (30 %)</span></div>
+    <div><b>66,7 %</b><span>éxito en la prueba de usuario simulada (Fase 4)</span></div>
+  </div>
+  <div class="card">
+    <h3>Burndown Chart: ideal vs. real (12–25 de octubre de 2026)</h3>
+    <div class="fig" id="burn" role="img" aria-label="Línea ideal de 26 a 0 Story Points; línea real plana en 26 hasta el día 8, 23 los días 9 y 10, y 19 al cierre"><svg id="burnsvg"></svg></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Ideal</span><span><i style="background:var(--red)"></i>Real</span></div>
+    <p class="note" style="margin-bottom:0">Fuente: tablero de Jira del proyecto GDM y hoja Metricas_Sprint_GDM.</p>
+  </div>
+</div></section>
+
+<!-- ===== PITCH ===== -->
+<section class="band" id="pitch" aria-labelledby="t-pitch" style="background:var(--band)"><div class="wrap">
+  <h2 id="t-pitch">Pitch del proyecto</h2>
+  <p class="lead">Video de 3 a 5 minutos: introducción en inglés, problema y solución con el prototipo funcionando, validación con el Burndown y un dato de usabilidad, y cierre con la lección aprendida y una acción de mejora.</p>
+  <div class="card" style="text-align:center;padding:40px 20px"><span class="todo">Pendiente: enlace público al video (Andrés)</span></div>
+  <div class="card" style="margin-top:14px"><h3>Nota sobre la herramienta de grabación y edición</h3><p style="margin:0"><span class="todo">Pendiente: herramienta elegida y por qué</span></p></div>
+</div></section>
+
+<!-- ===== EVIDENCIAS ===== -->
+<style>
+.ev{display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shot{border:3px dashed var(--line);border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:16px}
+ol.ficha{margin:0;padding-left:22px}ol.ficha li{margin-bottom:4px}
+.ok{color:var(--leaf);font-weight:800}.no{color:var(--red);font-weight:800}.mid{color:light-dark(#8a6400,#ffd25e);font-weight:800}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="evidencias" aria-labelledby="t-ev"><div class="wrap ev">
+  <h2 id="t-ev">Evidencias del proceso</h2>
+
+  <div class="two">
+    <div class="card"><h3>Reunión de integración (3 de diciembre de 2026)</h3><figure style="margin:0"><img src="reunion-teams.jpg" alt="Captura de la reunión en Microsoft Teams del 3 de diciembre de 2026 a las 9:24 p. m.: Andrés Rocha Galeano comparte la síntesis evaluativa y se ven los dos integrantes conectados" style="width:100%;height:auto;border-radius:12px;border:2px solid var(--line);display:block"><figcaption class="note">Microsoft Teams, 3 de diciembre de 2026, 9:24 p. m. Andrés comparte la síntesis en pantalla.</figcaption></figure></div>
+    <div class="card"><h3>Ficha de acuerdos</h3><p class="note" style="margin-top:0">Borrador: confirmar con el equipo.</p>
+      <ol class="ficha">
+        <li>Reunión sincrónica en Microsoft Teams, 3 de diciembre de 2026, 9:00 p. m.</li>
+        <li>Asistentes: María Camila Pulido Herrera y Andrés Rocha Galeano.</li>
+        <li>Germán Andrés González salió del grupo y no figura como autor de la Fase 5.</li>
+        <li>Se compararon el Anexo 1 (Fase 3) y el informe técnico evaluativo (Fase 4).</li>
+        <li>Punto de inflexión 1: días 1 a 8, Burndown plano en 26 SP sin dividir historias de 5 SP.</li>
+        <li>Punto de inflexión 2: días 9 y 10, 9 SP detenidos en En revisión y bloqueos registrados al cierre.</li>
+        <li>Se aplicó la mejora de UX/UI de la Fase 4 en el prototipo, cuya construcción se agilizó con apoyo de herramientas de IA.</li>
+        <li>Andrés coordina el pitch (grabación y edición) y ajusta la síntesis escrita.</li>
+        <li>Camila ensambla el portafolio digital y prepara las evidencias.</li>
+        <li>Entrega final: domingo 6 de diciembre de 2026.</li>
+      </ol></div>
+  </div>
+
+  <div class="card"><h3>Retrospectiva The 4 Ls (Fases 2 a 5)</h3><p class="note" style="margin-top:0">Borrador tomado de las reflexiones de las Fases 3 y 4: validar en equipo.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Liked (gustó)</th><th>Learned (aprendimos)</th><th>Lacked (faltó)</th><th>Longed for (desearíamos)</th></tr></thead><tbody>
+      <tr><td>Reuniones cortas en Teams y avances por WhatsApp.</td><td>Interpretar el Burndown con los datos reales muestra el ritmo verdadero del equipo.</td><td>Cerrar tarjetas a tiempo: 9 SP quedaron en revisión.</td><td>Planificar según la velocidad real (7–8 SP).</td></tr>
+      <tr><td>Jira dejó trazabilidad de cada historia.</td><td>Las historias de 5 SP se dividen desde el inicio.</td><td>Un producto funcional durante el sprint.</td><td>Probar con usuarios reales en cada sprint.</td></tr>
+      <tr><td>Criterios DoD que se pueden verificar.</td><td>El límite WIP solo sirve si las tarjetas avanzan.</td><td>Registrar bloqueos el mismo día.</td><td>Revisiones en máximo 24 horas.</td></tr>
+    </tbody></table></div></div>
+
+  <div class="card"><h3>Contraste de métricas</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th>Planificado</th><th>Alcanzado</th><th>Causa de la brecha</th></tr></thead><tbody>
+      <tr><td>Story Points</td><td class="n">26</td><td class="n">7 (26,9 %)</td><td>Comunicación y flujo: 9 SP esperando revisión</td></tr>
+      <tr><td>Velocidad</td><td class="n">2,6 SP/día</td><td class="n">0,7 SP/día</td><td>Estimación: se planeó por encima de la capacidad</td></tr>
+      <tr><td>Historias en Hecho</td><td class="n">10</td><td class="n">3 (30 %)</td><td>Alcance: GDM-15 reemplazada por GDM-17</td></tr>
+      <tr><td>Usabilidad (prueba simulada, Fase 4)</td><td class="n">100 %</td><td class="n">66,7 % · 4,0/5</td><td>Juego y responsive sin terminar en el sprint</td></tr>
+    </tbody></table></div></div>
+
+  <div class="card"><h3>Lista de verificación del DoD (Fase 2) sobre el prototipo</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Criterio</th><th>Estado</th><th>Razón e impacto</th></tr></thead><tbody>
+      <tr><td>La interfaz funciona correctamente</td><td class="ok">Cumple</td><td>Inicio, menú, juego y secciones informativas funcionan sin errores.</td></tr>
+      <tr><td>Se visualiza bien en computador</td><td class="ok">Cumple</td><td>Probado en navegador de escritorio.</td></tr>
+      <tr><td>Se visualiza bien en tablet</td><td class="mid">Parcial</td><td>Probado en emulación; falta un dispositivo real.</td></tr>
+      <tr><td>Se visualiza bien en celular</td><td class="ok">Cumple</td><td>Probado a 390 px de ancho, sin cortes.</td></tr>
+      <tr><td>No hay errores de navegación</td><td class="ok">Cumple</td><td>Todas las pantallas tienen botón para volver.</td></tr>
+      <tr><td>El Product Owner revisó y aprobó</td><td class="no">No cumple</td><td>El PO salió del grupo; la revisión la hicieron la Scrum Master y el Developer.</td></tr>
+    </tbody></table></div></div>
+
+  <div class="card"><h3>Proyección de mejora (sprint de 2 semanas)</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Acción</th><th>Evidencia de origen</th><th>Ajuste propuesto</th><th>Responsable</th><th>Indicador</th></tr></thead><tbody>
+      <tr><td>Cerrar tarjetas más rápido</td><td>9 SP en Revisión al cierre; Burndown plano hasta el día 8</td><td>Revisión diaria de 15 min y 24 h para aprobar o devolver</td><td><span class="todo">Reasignar</span></td><td>Bajar los SP en Revisión de 9 a 2 o menos</td></tr>
+      <tr><td>Planificar según la capacidad real</td><td>26 SP planificados frente a 0,7 SP/día reales</td><td>Planificar con 7–8 SP y dividir historias de 5 SP en historias de 3 SP o menos</td><td>Camila (SM)</td><td>Subir los SP completados del 26,9 % a 80 % o más</td></tr>
+      <tr><td>Construir y probar el producto</td><td>Usabilidad solo simulada</td><td>Mockup funcional (hecho en la Fase 5) y prueba con 3 usuarios reales</td><td>Andrés (Dev)</td><td>Subir los criterios DoD cumplidos</td></tr>
+    </tbody></table></div></div>
+</div></section>
+</main>
+
+<footer class="band" style="background:var(--leaf);color:#fff;padding-block:24px"><div class="wrap" style="font-size:15px">Universidad Nacional Abierta y a Distancia – UNAD · Escuela de Ciencias Básicas, Tecnología e Ingeniería · Ingeniería Multimedia · 2026</div></footer>
+
+<script>
+{
+const ideal=[26,23.4,20.8,18.2,15.6,13,10.4,7.8,5.2,2.6,0,0];
+const real=[26,26,26,26,26,26,26,26,26,23,23,19];
+const labels=['D0','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','Cierre'];
+const s=document.getElementById('burnsvg');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:40,r:16,t:16,b:34},w=W-m.l-m.r,h=H-m.t-m.b;
+  const x=i=>m.l+i*w/(labels.length-1),y=v=>m.t+h-(v/26)*h;
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+  const narrow=W<520;let g='';
+  for(const v of [0,5,10,15,20,25])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v}</text>`;
+  labels.forEach((t,i)=>{if(!narrow||i%2===0||i===labels.length-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${t}</text>`});
+  g+=`<path d="${path(ideal)}" fill="none" stroke="${css('--blue')}" stroke-width="3" stroke-dasharray="7 6"/>`;
+  g+=`<path d="${path(real)}" fill="none" stroke="${css('--red')}" stroke-width="4"/>`;
+  real.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${css('--red')}"/>`});
+  g+=`<text x="${x(11)-6}" y="${y(19)-10}" text-anchor="end" font-size="13" font-weight="800" fill="${css('--red')}">19 SP pendientes</text>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)},{rootMargin:'-40% 0px -55% 0px'});
+for(const sec of document.querySelectorAll('main section'))io.observe(sec);
+}
+</script>
+</body>
+</html>
