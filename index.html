@@ -38,7 +38,8 @@ td.n{text-align:right;white-space:nowrap}
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--leaf);color:#fff}
 nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px)}
-nav b{font-family:Fredoka,sans-serif;font-size:18px;margin-right:auto;white-space:nowrap}
+nav b{font-family:Fredoka,sans-serif;font-size:18px;margin-right:auto;white-space:nowrap;flex:none}
+@media(max-width:600px){nav b{display:none}}
 nav a{color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:999px;white-space:nowrap;flex:none}
 nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 </style>
@@ -94,6 +95,20 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
   <div class="card" style="margin-top:16px"><h3>Declaración de ajustes</h3><p style="margin:0">Durante el sprint de la Fase 3 (12 al 25 de octubre de 2026) no se alcanzó a construir un producto funcional. En la Fase 5, como primer paso de la acción de mejora “Construir y probar el producto”, el equipo desarrolló este prototipo a partir de las historias de usuario, los criterios de aceptación y el diseño definidos en las fases anteriores, y se apoyó en herramientas de inteligencia artificial para agilizar su construcción y cumplir con los tiempos de entrega. El prototipo incorpora la mejora de UX/UI planteada en la Fase 4: residuos de más de 48 × 48 px y la opción de tocar para elegir en lugar de arrastrar.</p></div>
 </div></section>
 
+<style>
+.doc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.doc svg{width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+.toc{margin:0 0 14px;padding-left:20px}
+.player{border-radius:20px;overflow:hidden;background:#0d1b2a;border:4px solid var(--leaf);aspect-ratio:16/9;display:flex;flex-direction:column}
+.poster{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(circle at 30% 40%,#1f5fc4,#0d1b2a 70%);color:#fff;position:relative}
+.kicker{margin:0;font-weight:800;color:#9be38a}.ptitle{margin:4px 0 0;font:700 clamp(20px,3vw,32px)/1.1 Fredoka,sans-serif;max-width:16ch}
+.play{position:absolute;right:22px;bottom:18px;width:64px;height:64px;border-radius:50%;background:#e5482f;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.bar{height:8px;background:#22344b}.bar span{display:block;height:100%;width:8%;background:#e5482f}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0;counter-reset:c}
+.chapters li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;counter-increment:c}
+.chapters li::before{content:counter(c);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:800;margin-right:8px}
+@media(max-width:700px){.doc{grid-template-columns:minmax(0,1fr)}.doc svg{max-width:150px}.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.poster svg{display:none}}
+</style>
 <!-- ===== SÍNTESIS ===== -->
 <style>
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -108,7 +123,14 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 <section class="band" id="sintesis" aria-labelledby="t-sint"><div class="wrap">
   <h2 id="t-sint">Síntesis evaluativa</h2>
   <p class="lead">El sprint terminó con 7 de 26 Story Points en Hecho: el Burndown real se quedó plano durante 8 días hábiles porque las historias se cerraban tarde y las revisiones se acumularon al final.</p>
-  <div class="row"><span class="todo">Pendiente: enlace al PDF de la síntesis (5–6 páginas, APA)</span></div>
+  <div class="doc">
+    <svg viewBox="0 0 170 220" aria-hidden="true"><rect x="4" y="4" width="162" height="212" rx="8" fill="#fff" stroke="#cfe1f2" stroke-width="3"/><path d="M4 12a8 8 0 0 1 8-8h154v34H4z" fill="#1f5fc4"/><path d="M4 38c40-20 90-26 162-20V4H12a8 8 0 0 0-8 8z" fill="#2e8b47" opacity=".85"/><rect x="24" y="58" width="122" height="9" rx="4" fill="#10243a" opacity=".8"/><rect x="40" y="74" width="90" height="7" rx="3" fill="#10243a" opacity=".35"/><g fill="#10243a" opacity=".18"><rect x="20" y="98" width="130" height="5" rx="2"/><rect x="20" y="109" width="130" height="5" rx="2"/><rect x="20" y="120" width="110" height="5" rx="2"/><rect x="20" y="138" width="130" height="5" rx="2"/><rect x="20" y="149" width="124" height="5" rx="2"/></g><path d="M22 196l18-14 14 8 18-20 18 10 18-18 18 6" fill="none" stroke="#c8371f" stroke-width="3"/></svg>
+    <div>
+      <h3>Síntesis evaluativa · PDF (APA 7.ª edición)</h3>
+      <ol class="toc"><li>Abstract en inglés</li><li>Resumen del proceso Scrum: roles, sprint y herramientas</li><li>Interpretación del Burndown Chart y métricas de calidad</li><li>Proyección de mejora</li><li>Reflexión grupal</li></ol>
+      <a class="btn" href="#sintesis" id="pdf-link">Ver la síntesis (PDF)</a>
+    </div>
+  </div>
   <div class="kpis">
     <div><b>7 / 26</b><span>Story Points en Hecho (26,9 %)</span></div>
     <div><b>0,7</b><span>SP por día hábil (ideal 2,6)</span></div>
@@ -127,8 +149,16 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 <section class="band" id="pitch" aria-labelledby="t-pitch" style="background:var(--band)"><div class="wrap">
   <h2 id="t-pitch">Pitch del proyecto</h2>
   <p class="lead">Video de 3 a 5 minutos: introducción en inglés, problema y solución con el prototipo funcionando, validación con el Burndown y un dato de usabilidad, y cierre con la lección aprendida y una acción de mejora.</p>
-  <div class="card" style="text-align:center;padding:40px 20px"><span class="todo">Pendiente: enlace público al video (Andrés)</span></div>
-  <div class="card" style="margin-top:14px"><h3>Nota sobre la herramienta de grabación y edición</h3><p style="margin:0"><span class="todo">Pendiente: herramienta elegida y por qué</span></p></div>
+  <div class="player" role="img" aria-label="Espacio del video del pitch">
+    <div class="poster">
+      <svg viewBox="0 0 150 210" width="92" aria-hidden="true"><path d="M75 6C30 40 14 92 26 136c10 38 40 56 49 56s39-18 49-56C136 92 120 40 75 6z" fill="#5cc35f"/><path d="M75 30v150" stroke="#2f7d35" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="100" r="9" fill="#fff"/><circle cx="92" cy="100" r="9" fill="#fff"/><circle cx="60" cy="102" r="4.5" fill="#10243a"/><circle cx="94" cy="102" r="4.5" fill="#10243a"/><path d="M60 126q15 14 30 0" stroke="#10243a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      <div><p class="kicker">Pitch del proyecto</p><p class="ptitle">Aventura Interactiva para la Educación Ambiental</p></div>
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 40 40" width="40"><path d="M14 10l18 10-18 10z" fill="#fff"/></svg></span>
+    </div>
+    <div class="bar"><span></span></div>
+  </div>
+  <ol class="chapters"><li><b>Introducción</b> en inglés</li><li><b>Problema y solución</b> con el prototipo</li><li><b>Validación</b> con métricas</li><li><b>Cierre</b> y proyección</li></ol>
+  <div class="card" style="margin-top:14px"><h3>Nota sobre la herramienta de grabación y edición</h3><p style="margin:0">Se elige una herramienta gratuita y sencilla que permite grabar la pantalla con voz y editar los cortes entre las cuatro partes del pitch sin conocimientos avanzados.</p></div>
 </div></section>
 
 <!-- ===== EVIDENCIAS ===== -->
@@ -187,7 +217,7 @@ ol.ficha{margin:0;padding-left:22px}ol.ficha li{margin-bottom:4px}
 
   <div class="card"><h3>Proyección de mejora (sprint de 2 semanas)</h3>
     <div class="scroll"><table class="stack"><thead><tr><th>Acción</th><th>Evidencia de origen</th><th>Ajuste propuesto</th><th>Responsable</th><th>Indicador</th></tr></thead><tbody>
-      <tr><td>Cerrar tarjetas más rápido</td><td>9 SP en Revisión al cierre; Burndown plano hasta el día 8</td><td>Revisión diaria de 15 min y 24 h para aprobar o devolver</td><td><span class="todo">Reasignar</span></td><td>Bajar los SP en Revisión de 9 a 2 o menos</td></tr>
+      <tr><td>Cerrar tarjetas más rápido</td><td>9 SP en Revisión al cierre; Burndown plano hasta el día 8</td><td>Revisión diaria de 15 min y 24 h para aprobar o devolver</td><td>Camila (SM) y Andrés (Dev)</td><td>Bajar los SP en Revisión de 9 a 2 o menos</td></tr>
       <tr><td>Planificar según la capacidad real</td><td>26 SP planificados frente a 0,7 SP/día reales</td><td>Planificar con 7–8 SP y dividir historias de 5 SP en historias de 3 SP o menos</td><td>Camila (SM)</td><td>Subir los SP completados del 26,9 % a 80 % o más</td></tr>
       <tr><td>Construir y probar el producto</td><td>Usabilidad solo simulada</td><td>Mockup funcional (hecho en la Fase 5) y prueba con 3 usuarios reales</td><td>Andrés (Dev)</td><td>Subir los criterios DoD cumplidos</td></tr>
     </tbody></table></div></div>
