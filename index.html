@@ -20,8 +20,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;text-wrap:balanc
 h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
 a{color:var(--blue)}a:focus-visible,button:focus-visible,iframe:focus-visible,summary:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;border-radius:6px}
 .band{padding:clamp(28px,3.5vw,48px) max(5vw,16px)}
-.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 32px;align-items:end;margin-bottom:20px}.head h2{margin:0}.head .lead{margin:0;max-width:none}
-@media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}.wrap{max-width:1100px;margin:0 auto}
+.head{text-align:center;max-width:780px;margin:0 auto 26px}.head h2{margin:0 0 10px}.head h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--leaf);margin:12px auto 0}.head .lead{margin:0 auto;max-width:68ch}.wrap{max-width:1100px;margin:0 auto}
 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
 .note{font-size:14px;color:var(--mute)}
 .todo{display:inline-block;background:light-dark(#fff4cc,#3a2f00);color:light-dark(#5c4300,#ffe58a);border:2px dashed #d9a400;border-radius:10px;padding:2px 10px;font-weight:700;font-size:14px}
@@ -85,7 +84,8 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .btn{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font:600 17px Fredoka,sans-serif;border-radius:14px;padding:12px 20px;min-height:44px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;justify-content:center}
+#prototipo .row{justify-content:center}
 .chips li{background:var(--band);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 </style>
 <section class="band" id="prototipo" aria-labelledby="t-proto" style="background:var(--band)"><div class="wrap">
@@ -173,7 +173,8 @@ ol.ficha{margin:0;padding-left:22px}ol.ficha li{margin-bottom:4px}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="evidencias" aria-labelledby="t-ev"><div class="wrap ev">
-  <h2 id="t-ev">Evidencias del proceso</h2>
+  <div class="head"><h2 id="t-ev">Evidencias del proceso</h2>
+  <p class="lead">Reunión de integración, retrospectiva del equipo, contraste de métricas, verificación del DoD y proyección de mejora.</p></div>
 
   <div class="two">
     <div class="card"><h3>Reunión de integración (3 de diciembre de 2026)</h3><figure style="margin:0"><img src="reunion-teams.jpg" alt="Captura de la reunión en Microsoft Teams del 3 de diciembre de 2026 a las 9:24 p. m.: Andrés Rocha Galeano comparte la síntesis evaluativa y se ven los dos integrantes conectados" style="width:100%;height:auto;border-radius:12px;border:2px solid var(--line);display:block"><figcaption class="note">Microsoft Teams, 3 de diciembre de 2026, 9:24 p. m. Andrés comparte la síntesis en pantalla.</figcaption></figure></div>
