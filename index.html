@@ -19,7 +19,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 12px}
 h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
 a{color:var(--blue)}a:focus-visible,button:focus-visible,iframe:focus-visible,summary:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;border-radius:6px}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.band{padding:clamp(28px,3.5vw,48px) max(5vw,16px)}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 32px;align-items:end;margin-bottom:20px}.head h2{margin:0}.head .lead{margin:0;max-width:none}
+@media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}.wrap{max-width:1100px;margin:0 auto}
 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
 .note{font-size:14px;color:var(--mute)}
 .todo{display:inline-block;background:light-dark(#fff4cc,#3a2f00);color:light-dark(#5c4300,#ffe58a);border:2px dashed #d9a400;border-radius:10px;padding:2px 10px;font-weight:700;font-size:14px}
@@ -87,8 +89,8 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 .chips li{background:var(--band);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 </style>
 <section class="band" id="prototipo" aria-labelledby="t-proto" style="background:var(--band)"><div class="wrap">
-  <h2 id="t-proto">Prototipo multimedia funcional</h2>
-  <p class="lead">Pruébalo aquí mismo: pantalla de inicio, menú de navegación y el juego “Clasifica los residuos”. Funciona con mouse, con el dedo (arrastrar o tocar para elegir) y con teclado.</p>
+  <div class="head"><h2 id="t-proto">Prototipo multimedia funcional</h2>
+  <p class="lead">Pruébalo aquí mismo: pantalla de inicio, menú de navegación y el juego “Clasifica los residuos”. Funciona con mouse, con el dedo (arrastrar o tocar para elegir) y con teclado.</p></div>
   <div class="frame"><iframe src="prototipo.html" title="Prototipo Aventura Interactiva"></iframe></div>
   <div class="row"><a class="btn" href="prototipo.html" target="_blank" rel="noopener">Abrir el prototipo en pantalla completa</a></div>
   <ul class="chips" aria-label="Historias de usuario incluidas"><li>GDM-4 Inicio</li><li>GDM-5 Mascota</li><li>GDM-6 Menú</li><li>GDM-7 Texto de reciclaje</li><li>GDM-8 Íconos</li><li>GDM-9 Sobre el proyecto</li><li>GDM-10 Responsive</li><li>GDM-11 Próximamente</li><li>GDM-12 Textos legibles</li><li>GDM-17 Juego</li></ul>
@@ -121,8 +123,8 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="sintesis" aria-labelledby="t-sint"><div class="wrap">
-  <h2 id="t-sint">Síntesis evaluativa</h2>
-  <p class="lead">El sprint terminó con 7 de 26 Story Points en Hecho: el Burndown real se quedó plano durante 8 días hábiles porque las historias se cerraban tarde y las revisiones se acumularon al final.</p>
+  <div class="head"><h2 id="t-sint">Síntesis evaluativa</h2>
+  <p class="lead">El sprint terminó con 7 de 26 Story Points en Hecho: el Burndown real se quedó plano durante 8 días hábiles porque las historias se cerraban tarde y las revisiones se acumularon al final.</p></div>
   <div class="doc">
     <svg viewBox="0 0 170 220" aria-hidden="true"><rect x="4" y="4" width="162" height="212" rx="8" fill="#fff" stroke="#cfe1f2" stroke-width="3"/><path d="M4 12a8 8 0 0 1 8-8h154v34H4z" fill="#1f5fc4"/><path d="M4 38c40-20 90-26 162-20V4H12a8 8 0 0 0-8 8z" fill="#2e8b47" opacity=".85"/><rect x="24" y="58" width="122" height="9" rx="4" fill="#10243a" opacity=".8"/><rect x="40" y="74" width="90" height="7" rx="3" fill="#10243a" opacity=".35"/><g fill="#10243a" opacity=".18"><rect x="20" y="98" width="130" height="5" rx="2"/><rect x="20" y="109" width="130" height="5" rx="2"/><rect x="20" y="120" width="110" height="5" rx="2"/><rect x="20" y="138" width="130" height="5" rx="2"/><rect x="20" y="149" width="124" height="5" rx="2"/></g><path d="M22 196l18-14 14 8 18-20 18 10 18-18 18 6" fill="none" stroke="#c8371f" stroke-width="3"/></svg>
     <div>
@@ -147,8 +149,8 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.22)}
 
 <!-- ===== PITCH ===== -->
 <section class="band" id="pitch" aria-labelledby="t-pitch" style="background:var(--band)"><div class="wrap">
-  <h2 id="t-pitch">Pitch del proyecto</h2>
-  <p class="lead">Video de 3 a 5 minutos: introducción en inglés, problema y solución con el prototipo funcionando, validación con el Burndown y un dato de usabilidad, y cierre con la lección aprendida y una acción de mejora.</p>
+  <div class="head"><h2 id="t-pitch">Pitch del proyecto</h2>
+  <p class="lead">Video de 3 a 5 minutos: introducción en inglés, problema y solución con el prototipo funcionando, validación con el Burndown y un dato de usabilidad, y cierre con la lección aprendida y una acción de mejora.</p></div>
   <div class="player" role="img" aria-label="Espacio del video del pitch">
     <div class="poster">
       <svg viewBox="0 0 150 210" width="92" aria-hidden="true"><path d="M75 6C30 40 14 92 26 136c10 38 40 56 49 56s39-18 49-56C136 92 120 40 75 6z" fill="#5cc35f"/><path d="M75 30v150" stroke="#2f7d35" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="100" r="9" fill="#fff"/><circle cx="92" cy="100" r="9" fill="#fff"/><circle cx="60" cy="102" r="4.5" fill="#10243a"/><circle cx="94" cy="102" r="4.5" fill="#10243a"/><path d="M60 126q15 14 30 0" stroke="#10243a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
